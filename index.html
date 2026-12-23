@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسائلنا</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #172042 0%, #090d1e 65%, #050712 100%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(2px 2px at 28% 72%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(1.5px 1.5px at 46% 24%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(2px 2px at 67% 63%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 82% 20%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(2px 2px at 90% 82%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1px 1px at 18% 90%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 54% 88%, rgba(255,255,255,0.6), transparent);
+      background-size: 260px 260px;
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.65; }
+      to { opacity: 1; }
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      background: rgba(18, 25, 46, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 26px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+    }
+    .hidden { display: none; }
+    h1 {
+      color: #f5c84c;
+      font-size: 1.9rem;
+      margin-bottom: 18px;
+    }
+    .pass-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(9, 13, 28, 0.85);
+      color: #fff;
+      font-size: 1.1rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .msg-box {
+      background: rgba(31, 39, 64, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 26px 18px;
+      margin-bottom: 20px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .counter {
+      color: #f5c84c;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .msg-text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      font-weight: 600;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-next {
+      background: #f2b705;
+      color: #161822;
+    }
+    .btn-prev {
+      background: #333b52;
+      color: #f8fafc;
+    }
+    .btn-full {
+      width: 100%;
+      background: #f2b705;
+      color: #161822;
+    }
+    .error {
+      color: #fda4af;
+      margin-top: 10px;
+      min-height: 22px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div id="lock-box" class="card">
+    <h1>رسائلنا</h1>
+    <input id="pass" class="pass-input" type="password" placeholder="اكتب الباسورد" />
+    <button id="unlock" class="btn-full" type="button">دخول</button>
+    <div id="err" class="error"></div>
+  </div>
+
+  <div id="reader-box" class="card hidden">
+    <h1>رسائلنا</h1>
+    <div class="msg-box">
+      <div id="counter" class="counter">رسالة 1 من 10</div>
+      <div id="msg-text" class="msg-text"></div>
+    </div>
+    
