@@ -131,7 +131,7 @@
 
   <div id="lock-box" class="card">
     <h1>رسائلنا</h1>
-    <input id="pass" class="pass-input" type="password" placeholder="اكتب الباسورد" />
+    <input id="pass" class="pass-input" type="text" autocomplete="off" placeholder="اكتب الباسورد" />
     <button id="unlock" class="btn-full" type="button">دخول</button>
     <div id="err" class="error"></div>
   </div>
@@ -142,4 +142,72 @@
       <div id="counter" class="counter">رسالة 1 من 10</div>
       <div id="msg-text" class="msg-text"></div>
     </div>
-    
+    <div class="actions">
+      <button id="next-btn" class="btn-next" type="button">التالية</button>
+      <button id="prev-btn" class="btn-prev" type="button">السابقة</button>
+    </div>
+  </div>
+
+  <script>
+    const ALLOWED_PASSES = ["4/25", "4\\25", "4-25", "4.25"];
+    const messages = [
+      "يمكن مش كل مرة بعرف أقولك قد إيه إنت غالي عندي، بس صدقني مكانتك في قلبي أكبر بكتير من أي كلام ممكن أقوله، وأنا بحبك أكتر من ما بتتخيل.",
+      "مش عارفة إزاي شخص واحد يقدر يخلّي تفاصيل كتير في حياتي أحلى، بس أنا عارفة إن وجودك فرق معايا، وإنك من أجمل الحاجات اللي حصلتلي.",
+      "وسط كل الناس، قلبي ارتاحلك إنت، وحبيت فيك حاجات كتير يمكن إنت نفسك مش واخد بالك منها، وكل يوم بتأكد إن اختياري ليك كان من أجمل اختياراتي.",
+      "في وسط زحمة كل حاجة، صوتك هو أكتر مكان برتاح فيه.",
+      "بحب وجودك في يومي، حتى لو كل اللي بينا مجرد مكالمة صغيرة.",
+      "عارف إيه من أحلى الحاجات اللي حصلتلي؟ إنك بقيت جزء من أيامي، وإن بقى عندي شخص أتمنى أحكيله كل حاجة وأشاركه كل تفصيلة.",
+      "مش عايزة حبنا يكون مجرد كلام حلو بنقوله لبعض، عايزاه يبان في اهتمامنا وخوفنا على بعض، وفي كل موقف يثبت إننا فعلًا اختيار بعض.",
+      "من قلبي بتمنى ربنا يديمك في حياتي، ويكتب لنا أيام حلوة أكتر من اللي بنحلم بيها، ويخلينا لبعض",
+      "إنت ليك مكان جوايا محدش يعرف ياخده، ومهما اتكلمت معاك هيفضل فيه كلام كتير مش عارفة أوصفه، بس أتمنى إنك دايمًا تحس بحبي ليك حتى في سكوتي.",
+      "وفي الآخر، أتمنى تفضل دايمًا حتة حلوة في عمري، وأفضل أنا كمان حتة حلوة في عمرك. ❤️"
+    ];
+
+    let index = 0;
+    const lockBox = document.getElementById("lock-box");
+    const readerBox = document.getElementById("reader-box");
+    const passInput = document.getElementById("pass");
+    const unlockBtn = document.getElementById("unlock");
+    const errEl = document.getElementById("err");
+    const counterEl = document.getElementById("counter");
+    const msgTextEl = document.getElementById("msg-text");
+
+    function normalizePass(val) {
+      return val
+        .trim()
+        .replace(/[٠-٩]/g, (d) => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)])
+        .replace(/[／∕⁄]/g, "/");
+    }
+
+    function render() {
+      counterEl.textContent = `رسالة ${index + 1} من ${messages.length}`;
+      msgTextEl.textContent = messages[index];
+    }
+
+    function unlock() {
+      const cleaned = normalizePass(passInput.value);
+      if (ALLOWED_PASSES.includes(cleaned)) {
+        errEl.textContent = "";
+        lockBox.classList.add("hidden");
+        readerBox.classList.remove("hidden");
+        render();
+      } else {
+        errEl.textContent = "الباسورد غلط، جرّب 4/25";
+      }
+    }
+
+    unlockBtn.addEventListener("click", unlock);
+    passInput.addEventListener("keydown", (e) => { if (e.key === "Enter") unlock(); });
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      index = (index + 1) % messages.length;
+      render();
+    });
+
+    document.getElementById("prev-btn").addEventListener("click", () => {
+      index = (index - 1 + messages.length) % messages.length;
+      render();
+    });
+  </script>
+</body>
+</html>
